@@ -91,7 +91,8 @@ export function claudeCommand(options: ClaudeCommandOptions = {}): string[] {
 
 /** Whether a command runs a Claude stub (stub/claude-stub.mjs or the POC's claude-stub.ps1) rather than the CLI. */
 export function isStubCommand(command: readonly string[]): boolean {
-  return command.some((token) => /^claude-stub\.(mjs|ps1)$/i.test(path.basename(token)));
+  // Either separator: a Windows path to the POC's stub is still the stub when read on macOS.
+  return command.some((token) => /^claude-stub\.(mjs|ps1)$/i.test(token.split(/[\\/]/).pop() ?? ''));
 }
 
 /**
