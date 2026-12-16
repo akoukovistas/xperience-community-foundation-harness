@@ -137,7 +137,7 @@ test('a dirty tree after the commit fails the checkpoint', async () => {
   // A post-commit hook stands in for anything that writes into the tree after the commit.
   fake.set('dotnet', [{ match: '--kxp-ci-store' }]);
   const hook = path.join(ws.path, '.git', 'hooks', 'post-commit');
-  writeFileSync(hook, '#!/bin/sh\necho late > late.txt\n');
+  writeFileSync(hook, '#!/bin/sh\necho late > late.txt\n', { mode: 0o755 });
   writeFileSync(path.join(ws.path, 'new.txt'), 'x\n');
   const result = await saveStageCheckpointWith(options(ws));
   assert.equal(result.outcome, 'failed');

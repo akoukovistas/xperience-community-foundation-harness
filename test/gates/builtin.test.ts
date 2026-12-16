@@ -2,7 +2,7 @@
 // PATH, with real git.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -174,7 +174,7 @@ test('ci-store: a CI repository the commit does not hold is a blocker naming the
   assert.equal(result.findings[0].evidence, 'The CI repository changed when re-serialized, so the committed content is not what the database holds:\n?? Demo.Web/App_Data/CIRepository/');
   assert.equal(result.findings[0].reproduce, 'dotnet run --no-build --no-launch-profile --kxp-ci-store; git status --porcelain -- Demo.Web/App_Data/CIRepository');
   const call = fake.calls('dotnet').at(-1)!;
-  assert.equal(path.resolve(call.cwd), path.join(ws.path, 'Demo.Web'));
+  assert.equal(realpathSync(call.cwd), realpathSync(path.join(ws.path, 'Demo.Web')));
   assert.equal(call.env.ASPNETCORE_ENVIRONMENT, 'Development', 'the gate serializes like the checkpoint, with the Development hash salt (POC #10 item 4)');
 });
 

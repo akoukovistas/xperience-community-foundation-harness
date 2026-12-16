@@ -305,7 +305,8 @@ describe('Invoke-ClaudeHeadless process handling', () => {
     await writeFile(promptFile, 'hi', 'utf8');
     const run = await invokeClaudeHeadless({
       workspacePath: workspace, promptFile, argumentList: [], timeoutMinutes: 1, outputBaseName: name, outputFormat: 'stream-json',
-      command: [process.execPath, script], pollMs: 50, ...quiet, ...overrides,
+      // The guard reads CI from hostEnv; CI runners set CI=true, and these fakes are not the stub.
+      command: [process.execPath, script], pollMs: 50, hostEnv: {}, ...quiet, ...overrides,
     });
     return { run, workspace };
   }
