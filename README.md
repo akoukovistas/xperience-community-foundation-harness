@@ -1,4 +1,4 @@
-# Xperience by Kentico foundation harness
+# A harness for building Xperience by Kentico foundation projects
 
 Build a first, working Xperience by Kentico project from what you already have: a Figma design, an existing site's
 codebase, a crawl, or notes. The result is an ordinary Xperience project and git repository that a team keeps
