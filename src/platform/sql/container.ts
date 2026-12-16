@@ -1,6 +1,6 @@
 // The SQL Server container target, for macOS, where there is no LocalDB.
 //
-// TODO(M8, docs/ROADMAP.md "PowerShell-free workspace tools; real macOS run"): start (or reuse) a
+// TODO(M8, "PowerShell-free workspace tools; real macOS run"): start (or reuse) a
 // mcr.microsoft.com/mssql/server container with a generated sa password kept in .harness/secrets.json, wait for it to
 // accept connections, and hand back a `server` target with SQL authentication. Backups then live inside the container
 // (`docker cp` them out). Until then choosing it fails loudly: a build must never think it has a database it has not.

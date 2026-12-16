@@ -1,5 +1,5 @@
 // Parity tier R2: compares one real POC run with one real Node run of the same stage and writes a markdown report with
-// a PASS/FAIL line per criterion (docs/ROADMAP.md, M5; the plan's R2 criteria):
+// a PASS/FAIL line per criterion (M5; the approved plan's R2 criteria):
 //
 //   1. rendered prompts (evidence/<stage>/prompt-*.md, requirements.md) byte-identical after Tokeniser normalisation
 //   2. Claude argument vectors identical for the same work package

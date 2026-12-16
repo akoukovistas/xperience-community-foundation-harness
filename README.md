@@ -166,7 +166,7 @@ Notes:
 | [docs/CRAWL-FORMAT.md](./docs/CRAWL-FORMAT.md) | The crawl format `kfb prepare --source crawl:` reads |
 | [docs/PREREQUISITES.md](./docs/PREREQUISITES.md) | What must be set up before a session, and why |
 | [docs/PITFALLS.md](./docs/PITFALLS.md) | Known traps on real builds |
-| [docs/ROADMAP.md](./docs/ROADMAP.md), [docs/TODO.md](./docs/TODO.md) | What's done and what's next |
+| [docs/TODO.md](./docs/TODO.md) | What's done and what's next |
 | [AGENTS.md](./AGENTS.md) | Layout and conventions for working on the harness itself |
 
 ## Issues
