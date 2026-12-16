@@ -46,17 +46,39 @@ The agent side is the `kentico-foundation-builder` plugin in [`plugin/`](./plugi
 You describe what you want in Claude Code, and its skills run the right `kfb` commands and ask you only the decisions
 that are yours.
 
+### Who does what
+
+| | Your agent (plugin skills) | `kfb` (the build script) | Headless sessions `kfb` starts |
+|---|---|---|---|
+| Role | Talks to you, reads sources no script can, runs `kfb` | Deterministic: validates, compiles, provisions, gates, commits | Model work with no human attached |
+| Does | Discovers codebases, Figma and notes into a staging folder; asks your decisions; reports progress | Owns the brief; runs step 01; starts every session with a fixed prompt and budget; decides green or failed | Proposes the content model, writes stage specs, builds, judges, fixes |
+| Never | Writes into the brief or builds the project itself | Makes a judgement call without a schema-checked session | Talks to you, or decides that a stage passed |
+
+```mermaid
+flowchart LR
+    you([You]) --> agent[Your agent]
+    agent -- staging folder,<br/>kfb commands --> kfb[kfb]
+    kfb -- prompts, budgets --> sessions[Headless builders,<br/>judges, fixers]
+    sessions --> ws[(Xperience project)]
+    kfb -- gates, commit, tag --> ws
+    kfb -- status, report --> agent
+```
+
+[docs/HOW-IT-WORKS.md](./docs/HOW-IT-WORKS.md) covers this in detail, with each stage's steps and how content is
+migrated.
+
 ### Stages
 
-| Stage | Builds | Maturity |
-|---|---|---|
-| 01 | Provisioning: project, database, licence, admin user | Proven |
-| 02 brochure site | Content types, page templates, widgets, pages and copy, navigation, design | Proven on real sites |
-| 04 multi-channel | A second website channel, when the source has one | Parity-tested only |
-| 05 integrations | Search, sitemap, robots, structured data | Green on a real site |
-| 06 admin localisation | Admin and content languages, when the owner chose an admin language or extra languages | Green on a real site |
-| 07 forms | Form Builder forms with placeholder notification recipients | Green on a real site |
-| 08 migration | Every page of an ingested Kentico site | Unproven |
+| Stage | Builds |
+|---|---|
+| 01 | Provisioning: project, database, licence, admin user |
+| 02 brochure site | Content types, page templates, widgets, pages and copy, navigation, design |
+| 03 localization | Extra content languages, ported or translated, when the run has them |
+| 04 multi-channel | A second website channel, when the source has one |
+| 05 integrations | Search, sitemap, robots, structured data |
+| 06 admin localisation | Admin and content languages, when the owner chose an admin language or extra languages |
+| 07 forms | Form Builder forms with placeholder notification recipients |
+| 08 migration | Every page of an ingested Kentico site |
 
 `kfb compile --preview` shows which stages a brief enables.
 
@@ -139,6 +161,7 @@ Notes:
 
 | Doc | What it covers |
 |---|---|
+| [docs/HOW-IT-WORKS.md](./docs/HOW-IT-WORKS.md) | Agent vs `kfb` vs headless sessions, every step and stage, and how content is migrated, with diagrams |
 | [docs/STAGING.md](./docs/STAGING.md) | The staging contract: how an agent hands any source to `kfb` |
 | [docs/CRAWL-FORMAT.md](./docs/CRAWL-FORMAT.md) | The crawl format `kfb prepare --source crawl:` reads |
 | [docs/PREREQUISITES.md](./docs/PREREQUISITES.md) | What must be set up before a session, and why |
