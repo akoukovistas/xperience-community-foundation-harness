@@ -1,4 +1,4 @@
-// kfb command dispatcher. Commands are added milestone by milestone (docs/ROADMAP.md); this file only routes.
+// kfb command dispatcher. Commands are added milestone by milestone (docs/TODO.md); this file only routes.
 import { readFile } from 'node:fs/promises';
 
 import { loadPackSet, PackError } from '../packs/loader.ts';

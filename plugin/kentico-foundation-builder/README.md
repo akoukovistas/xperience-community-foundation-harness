@@ -143,11 +143,6 @@ references.
   rendered pages to match. Reading Figma directly through the Figma MCP (`foundation-figma-input`) works, but a static HTML build gives the
   judges real pages to compare against.
 
-- Stages and their maturity:
-  - Brochure site (02): proven on real sites.
-  - Integrations (05), admin localisation (06), forms (07): green on a real site.
-  - Multi-channel (04): only parity-tested.
-  - Migration (08, existing Kentico sites only): unproven.
 - Reference pages generated from a design are graded leniently by the design comparison: the build matches tokens
   strictly and layout approximately.
 - Packaging a finished project for hand-over is a preview.

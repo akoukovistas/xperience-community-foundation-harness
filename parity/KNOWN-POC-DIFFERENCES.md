@@ -1,6 +1,6 @@
 # Known differences from the POC baseline
 
-The Node harness should behave exactly like the POC at `2e335ae` (see `docs/ROADMAP.md`, parity tiers), with the
+The Node harness should behave exactly like the POC at `2e335ae`, with the
 exceptions listed here. D-01 to D-13 are POC defects, found while recording the baseline, that the port fixes on
 purpose. D-14 onwards are deliberate improvements made after real-run parity was accepted (M5, 2026-10-21). The parity
 comparison must tolerate exactly these and nothing else: where one changes the parity record,

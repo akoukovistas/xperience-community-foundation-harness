@@ -7,7 +7,7 @@ two fix passes, a commit and a `stage-NN-green` tag per stage.
 
 It is the product successor of the internal POC (PowerShell harness plus URL crawler). The POC stays
 as it is: its ingest output is one of the input sources here and the like-for-like baseline for the Node port. Plan
-and milestones: `docs/ROADMAP.md`. What was carried over and from where: `PROVENANCE.md` and `provenance.json`.
+and milestones: `docs/TODO.md`. What was carried over and from where: `PROVENANCE.md` and `provenance.json`.
 
 ## Layout
 | Path | Purpose |
